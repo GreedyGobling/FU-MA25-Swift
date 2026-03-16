@@ -8,14 +8,33 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    let nam = "Robin"
+    @State var age = 25
+    let title = "IOS Developer"
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 12){
+            Image(systemName: "flag.2.crossed.circle.fill")
+                .font(.system(size: 80))
+                .foregroundStyle(.blue)
+            Text(nam)
+                .font(.title)
+                .fontWeight(.bold)
+            Text(title)
+                .font(.subheadline)
+            Text("Age \(age) år")
+                .font(.caption)
+            Button("systemchange") {
+                age += 1
+            }
         }
-        .padding()
+        .padding(40)
+        .background(
+            RoundedRectangle(cornerRadius: 30)
+                .fill(Color(.systemBackground))
+                .shadow(radius: 20)
+        )
     }
 }
 
